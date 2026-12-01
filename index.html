@@ -8,6 +8,7 @@
 <meta property="og:title" content="Game Night">
 <meta property="og:description" content="An evening of games. Monday, December 14, 2026 · Edmond, Oklahoma">
 <meta name="theme-color" content="#14281f">
+<meta name="build" content="flapfix-2+art-1">
 
 <!-- =====================================================================
      ✎  EDIT ME. Everything you need to change lives in INVITE below.
@@ -84,7 +85,9 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none; opacity:.
   transform-style:preserve-3d; animation:flap 1s var(--ease) .55s forwards, flapZ 0s linear 1.1s forwards}
 .flap>div{position:absolute; inset:0; clip-path:polygon(0 0,100% 0,50% 100%); backface-visibility:hidden; -webkit-backface-visibility:hidden}
 .flap .out{background:linear-gradient(180deg,#21442f,#1a3828)}
-.flap .in{transform:rotateX(180deg)}
+/* inner face is pre-flipped about its own centre; with the 180deg hinge turn the two flips cancel,
+   so its triangle is drawn apex-UP here and ends with its base on the top edge, apex pointing up */
+.flap .in{transform:rotateX(180deg); clip-path:polygon(0 100%,100% 100%,50% 0)}
 .seal{position:absolute; left:50%; top:62%; width:30px; height:30px; margin:-15px 0 0 -15px; z-index:5; border-radius:50%;
   background:radial-gradient(circle at 38% 35%, #8a2a36, var(--burg) 55%, var(--burg-2));
   box-shadow:0 2px 4px rgba(0,0,0,.35), inset 0 0 0 4px rgba(0,0,0,.08), inset 0 0 0 5px rgba(255,255,255,.06);
@@ -111,6 +114,12 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none; opacity:.
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .42 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
+
+/* faint holiday art behind the text: inside the deckled card, never interactive */
+.bgart{position:absolute; inset:0; z-index:0; pointer-events:none; opacity:var(--art,.075); color:#3a4c42}
+.bgart svg{overflow:visible}
+.hair{position:relative}
+.sleigh{position:absolute; left:50%; top:-46px; width:min(330px,74vw); height:auto; transform:translateX(-46%); z-index:-1; pointer-events:none; opacity:.075; color:#3a4c42; overflow:visible}
 /* single thin gold rule */
 .rule-border{position:absolute; inset:18px; border:1px solid rgba(176,141,76,.85); pointer-events:none; opacity:0; animation:fade 1.2s ease 2.9s forwards}
 .corner{position:absolute; width:38px; height:38px; pointer-events:none; opacity:0; animation:fade 1.2s ease 3.1s forwards}
@@ -153,7 +162,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none; opacity:.
 @keyframes shimmer{to{background-position:100% 0}}
 
 /* engraved type */
-.body{position:relative; z-index:2; text-align:center; padding:clamp(64px,16vw,88px) clamp(40px,11vw,72px) clamp(64px,15vw,84px)}
+.body{position:relative; z-index:2; text-align:center; padding:clamp(64px,16vw,88px) clamp(40px,11vw,72px) clamp(130px,30vw,160px)}
 .eng{color:var(--ink); text-shadow:0 1px 0 rgba(255,255,255,.65), 0 -.5px 0 rgba(20,40,31,.18)}
 .r{opacity:0; transform:translateY(10px); animation:up 1.1s var(--ease) forwards; animation-delay:var(--d)}
 @keyframes up{to{opacity:1; transform:none}}
@@ -229,6 +238,13 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none; opacity:.
 <div class="stage">
   <div class="cardwrap">
     <main class="card" aria-label="Invitation to Game Night">
+      <div class="bgart" aria-hidden="true"><svg width="100%" height="100%">
+  <defs><g id="deer"><path d="M10 24 C14 18 34 17 42 20 C45 16 48 12 51 10 L55 12 C54 16 52 20 48 24 C46 28 41 30 37 30 L44 37 L42 39 L33 31 L19 31 L9 37 L7 35 L13 29 C9 28 8 26 10 24Z M54 12 L58 14 L55 15Z" fill="currentColor"/><path d="M51 10 L49 3 M49 3 L46 1 M49 3 L51 0 M53 10 L56 4 M56 4 L59 3 M56 4 L56 1" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><g id="sleigh"><path d="M4 22 C10 22 14 30 24 30 L54 30 C60 30 62 22 66 18 L64 16 C60 22 56 24 52 24 L49 24 L49 14 L22 14 L22 22 Z" fill="currentColor"/><path d="M34 14 C34 7 46 7 46 14Z M40 3.2 m-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0 M37 2 L43 2 L47 -4Z M24 14 L28 6 L33 6 L32 14Z" fill="currentColor"/><path d="M2 35 L60 35 C67 35 69 30 66 26 M14 30 L12 35 M50 30 L52 35" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/></g><path id="tree" d="M0 -60 L12 -38 L6 -38 L18 -18 L10 -18 L24 0 L3 0 L3 8 L-3 8 L-3 0 L-24 0 L-10 -18 L-18 -18 L-6 -38 L-12 -38Z" fill="currentColor"/><path id="star" d="M0 -6 L1.3 -1.3 L6 0 L1.3 1.3 L0 6 L-1.3 1.3 L-6 0 L-1.3 -1.3Z" fill="currentColor"/></defs>
+  <svg x="8%" y="22%" width="1" height="1" overflow="visible"><use href="#star" transform="scale(1)"/></svg><svg x="88%" y="18%" width="1" height="1" overflow="visible"><use href="#star" transform="scale(0.8)"/></svg><svg x="18%" y="36%" width="1" height="1" overflow="visible"><use href="#star" transform="scale(0.6)"/></svg><svg x="82%" y="44%" width="1" height="1" overflow="visible"><use href="#star" transform="scale(1.1)"/></svg><svg x="12%" y="58%" width="1" height="1" overflow="visible"><use href="#star" transform="scale(0.7)"/></svg><svg x="90%" y="64%" width="1" height="1" overflow="visible"><use href="#star" transform="scale(0.6)"/></svg><svg x="30%" y="73%" width="1" height="1" overflow="visible"><use href="#star" transform="scale(0.8)"/></svg><svg x="76%" y="78%" width="1" height="1" overflow="visible"><use href="#star" transform="scale(0.7)"/></svg><svg x="55%" y="52%" width="1" height="1" overflow="visible"><use href="#star" transform="scale(0.5)"/></svg><svg x="46%" y="30%" width="1" height="1" overflow="visible"><use href="#star" transform="scale(0.55)"/></svg>
+  <svg x="62%" y="26%" width="1" height="1" overflow="visible"><path d="M0 0 L-70 26" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".7"/><use href="#star" transform="scale(.7)"/></svg>
+<svg x="24%" y="66%" width="1" height="1" overflow="visible"><path d="M0 0 L-50 18" stroke="currentColor" stroke-width=".9" stroke-linecap="round" opacity=".7"/><use href="#star" transform="scale(.55)"/></svg>
+  <svg x="10%" y="89.5%" width="80%" height="7%" viewBox="0 30 560 80" preserveAspectRatio="xMidYMax meet"><use href="#tree" transform="translate(70 100) scale(1)"/><use href="#tree" transform="translate(150 100) scale(0.7)"/><use href="#tree" transform="translate(330 100) scale(0.85)"/><use href="#tree" transform="translate(420 100) scale(1.15)"/><use href="#tree" transform="translate(500 100) scale(0.75)"/></svg>
+</svg></div>
       <div class="rule-border"></div>
       <svg class="corner tl" viewBox="0 0 38 38" aria-hidden="true"><use href="#flourish"/></svg>
       <svg class="corner tr" viewBox="0 0 38 38" aria-hidden="true"><use href="#flourish"/></svg>
@@ -244,7 +260,7 @@ body::before{content:""; position:fixed; inset:0; pointer-events:none; opacity:.
       <section class="body">
         <p class="lead eng r" style="--d:3.95s">The pleasure of your company<br>is requested for</p>
         <h2 class="main eng r" style="--d:4.1s">An Evening of Cards,<br><i>Candlelight</i> &amp; Rivalry</h2>
-        <div class="hair r" style="--d:4.25s"></div>
+        <div class="hair r" style="--d:4.25s"><svg class="sleigh" viewBox="20 -10 580 180" aria-hidden="true"><path d="M30 140 Q300 0 580 60" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1 7" stroke-linecap="round" opacity=".8"/><use href="#sleigh" transform="translate(268 24) rotate(-8 34 26) scale(1.38)"/><use href="#deer" transform="translate(372 16) rotate(-1 30 26) scale(1.23)"/><use href="#deer" transform="translate(427 17) rotate(3 30 26) scale(1.23)"/><use href="#deer" transform="translate(483 22) rotate(7 30 26) scale(1.23)"/><path d="M347 36 L383 36" stroke="currentColor" stroke-width=".9"/></svg></div>
         <p class="date eng r" style="--d:4.35s" data-k="dateLine">Monday, the Fourteenth of December</p>
         <p class="year eng r" style="--d:4.4s" data-k="yearLine">Two Thousand Twenty-Six</p>
 
